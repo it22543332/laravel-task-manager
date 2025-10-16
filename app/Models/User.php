@@ -10,6 +10,11 @@ class User extends Authenticatable
 {
     use HasFactory, Notifiable;
 
+    /**
+     * The attributes that are mass assignable.
+     *
+     * @var array<int, string>
+     */
     protected $fillable = [
         'name',
         'email',
@@ -17,18 +22,31 @@ class User extends Authenticatable
         'role',
     ];
 
+    /**
+     * The attributes that should be hidden for serialization.
+     *
+     * @var array<int, string>
+     */
     protected $hidden = [
         'password',
         'remember_token',
     ];
 
+    /**
+     * Get the tasks associated with the user.
+     */
     public function tasks()
     {
-        return $this->hasMany(Task::class);
+        // Explicitly defining 'user_id' as the foreign key
+        return $this->hasMany(Task::class, 'user_id');
     }
 
-    public function isAdmin()
+    /**
+     * Check if the user has an 'admin' role.
+     */
+    public function isAdmin(): bool
     {
+        // Added the ': bool' return type hint
         return $this->role === 'admin';
     }
 }
