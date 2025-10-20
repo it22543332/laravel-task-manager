@@ -2,6 +2,26 @@
 <html lang="en">
 
 <head>
+
+    <style>
+        body {
+            color: #222 !important;
+        }
+
+        label {
+            color: #000 !important;
+            font-weight: 600;
+        }
+
+        input,
+        textarea,
+        select {
+            color: #000 !important;
+            background-color: #fff !important;
+            border: 1px solid #555 !important;
+        }
+    </style>
+
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Task Manager</title>
@@ -24,7 +44,8 @@
                 @if (session('success'))
                     <div class="mb-4 px-4 py-2 bg-green-100 text-green-800 rounded">{{ session('success') }}</div>
                 @endif
-                {{ $slot }}
+                @yield('content')
+
             </div>
         </main>
     </div>

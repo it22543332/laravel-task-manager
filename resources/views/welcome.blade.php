@@ -1,3 +1,6 @@
+<a href="{{ route('login') }}">Login</a>
+<a href="{{ route('register') }}">Register</a>
+
 <!DOCTYPE html>
 <html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
     <head>

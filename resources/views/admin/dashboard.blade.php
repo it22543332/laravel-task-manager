@@ -1,3 +1,10 @@
+@extends('layouts.app')
+@section('content')
+<h1 class="text-3xl font-bold">Admin Dashboard</h1>
+<p>Welcome, {{ auth()->user()->name }}</p>
+@endsection
+
+
 <!DOCTYPE html>
 <html>
 <head>

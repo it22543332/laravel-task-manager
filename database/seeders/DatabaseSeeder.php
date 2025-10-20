@@ -14,6 +14,10 @@ class DatabaseSeeder extends Seeder
         $this->call([
             AdminUserSeeder::class, // register admin seeder here
         ]);
+        $this->call([
+            UserSeeder::class,
+        ]);
+
     }
 }
 
